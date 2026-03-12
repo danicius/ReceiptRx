@@ -1,50 +1,100 @@
-# Welcome to your Expo app 👋
+# ReceiptRx
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+`ReceiptRx` is a small practice app built with Expo and React Native.
 
-## Get started
+The idea so far is a pill reminder app that is intentionally hard to ignore: loud reminders, strong prompts, and eventually a flow where the user takes a picture of themself taking their pill.
 
-1. Install dependencies
+This project is mainly for learning how to build apps from scratch while keeping the scope small enough to finish.
 
-   ```bash
-   npm install
-   ```
+## What this app is so far
 
-2. Start the app
+Right now, this project is still in the early setup stage.
 
-   ```bash
-   npx expo start
-   ```
+Current state:
 
-In the output, you'll find options to open the app in a
+- Expo app created with `create-expo-app`
+- React Native + TypeScript project
+- Expo Router is included for file-based navigation
+- cross-platform target: iOS, Android, and web
+- custom UI/theme work has started
+- main app features are still being built
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Planned features
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+These are the rough ideas for the app as it grows:
 
-## Get a fresh project
+- daily pill reminders
+- very noticeable reminder UI and sounds
+- simple “take pill” confirmation flow
+- photo proof flow for taking a pill
+- streaks or history tracking
+- clean, easy-to-read interface
 
-When you're ready, run:
+## Tech stack
+
+- [Expo](https://expo.dev)
+- [React Native](https://reactnative.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Expo Router](https://docs.expo.dev/router/introduction/)
+
+## Getting started
+
+1. Install dependencies:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Start the development server:
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Run the app on one of these:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- iPhone simulator
+- Android emulator
+- Expo Go on a real phone
+- web browser
 
-## Join the community
+Helpful shortcuts are available through the package scripts:
 
-Join our community of developers creating universal apps.
+```bash
+npm run ios
+npm run android
+npm run web
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project notes
+
+- The app currently uses Expo’s modern starter setup.
+- Routing is file-based through Expo Router.
+- Some project pieces are still placeholders while the core screens and theme are being figured out.
+- The goal is to learn by building, not to over-engineer the first version.
+
+## First milestone
+
+The first small version of the app should probably do just this:
+
+- show one reminder screen
+- let the user press a button like **I took it**
+- update the status on screen
+
+After that, the next step would be adding notifications, and only later the photo proof flow.
+
+## Learning goal
+
+This project is also a sandbox for practicing:
+
+- app structure
+- reusable UI components
+- navigation
+- local state
+- platform-aware React Native development
+
+## Useful docs
+
+- [Expo docs](https://docs.expo.dev)
+- [React Native docs](https://reactnative.dev/docs/getting-started)
+- [Expo Router docs](https://docs.expo.dev/router/introduction/)
