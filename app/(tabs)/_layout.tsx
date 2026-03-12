@@ -1,35 +1,26 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import {NativeTabs, Icon, Label ,Badge} from "expo-router/unstable-native-tabs";
+// This is the layout for the tab navigator. You can add shared components here, like a navigation bar or a tab bar. Read more here: https://expo.github.io/router/docs/routing/restoring-and-preserving-state#layout-routes
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+    <NativeTabs>
+        //
+    <NativeTabs.Trigger name = "index">
+    <Icon sf={"house.fill"} drawable="ic_menu_mylocation"/>
+      <Label>Home</Label>
+    </NativeTabs.Trigger>
+
+    <NativeTabs.Trigger name = "alarm">
+      <Icon sf={"alarm"} />
+      <Label>Alarm</Label>
+      <Badge>3</Badge>
+    </NativeTabs.Trigger>
+
+    <NativeTabs.Trigger name = "settings">
+      <Icon sf={"gear"} drawable="ic_menu_manage"/>
+      <Label>Settings</Label>
+    </NativeTabs.Trigger>
+
+    </NativeTabs>
   );
 }

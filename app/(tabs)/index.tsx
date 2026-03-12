@@ -1,98 +1,63 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Link } from "expo-router";
+import { Text, View, StyleSheet, ScrollView } from "react-native";
+// This is the screen you will show when someone visits the root of your app. You can delete this and create new files in the app directory to create new screens. 
+// To learn more, read the docs: https://expo.github.io/router/docs
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+//List of pills/medications that they scroll, 
+export default function Index() {
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+   //This is the main, i am not sure what to put here yet, but i will probably put some sort of dashboard or something that shows the user their medication schedule and maybe some other stuff, but for now it's just a placeholder.
+    <View
+      style={styles.container}
+    >
+      <Text style={styles.text}>Your Pill Box</Text>
+     <ScrollView style={styles.scrollView}>
+            <View style={styles.pillContainer}>
+              <Text style={styles.mediText}>Pill 1</Text>
+            </View>
+            <View style={styles.pillContainer}>
+              <Text style={styles.mediText}>Pill 2</Text>
+            </View>
+            <View style={styles.pillContainer}>
+              <Text style={styles.mediText}>Pill 3</Text>
+            </View>
+          </ScrollView>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    </View>
+
+    
+
   );
 }
-
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    backgroundColor: "#d39742ff",
+    flex: 1,
+    //how do i make it so that the text is at the top of the screen but also centered horizontally, i will just add some padding to the top and then center it horizontally using flexbox
+    justifyContent: "flex-start",
+    alignItems: "center",
+    paddingTop: 40,
+   
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  text:{
+    fontSize: 25,
+    paddingTop: 20,
+    width: "90%",
+    alignSelf: "center",
+    color: "#fff",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+    pillContainer: {
+    backgroundColor: "#b93636ff",
+    padding: 20,
+    borderRadius: 10,
+    marginBottom: 20,
   },
+  mediText: {
+    color: "#fff",
+    fontSize: 18,
+  },
+  scrollView: {
+    width: "90%",
+  }
 });
